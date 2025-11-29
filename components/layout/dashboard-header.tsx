@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function DashboardHeader({
   className,
@@ -13,7 +13,7 @@ function DashboardHeader({
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 function DashboardHeaderHeading({
@@ -23,12 +23,12 @@ function DashboardHeaderHeading({
   return (
     <h1
       className={cn(
-        "text-primary leading-tighter text-2xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:tracking-tighter",
+        "leading-tighter text-primary-foreground text-2xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:tracking-tighter",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function DashboardHeaderDescription({
@@ -37,13 +37,10 @@ function DashboardHeaderDescription({
 }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn(
-        "text-muted-foreground text-sm text-balance",
-        className
-      )}
+      className={cn("text-muted-foreground text-sm text-balance", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PageActions({ className, ...props }: React.ComponentProps<"div">) {
@@ -55,8 +52,12 @@ function PageActions({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
-export { PageActions, DashboardHeader, DashboardHeaderDescription, DashboardHeaderHeading }
-
+export {
+  PageActions,
+  DashboardHeader,
+  DashboardHeaderDescription,
+  DashboardHeaderHeading,
+};

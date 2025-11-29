@@ -1,7 +1,13 @@
 "use client";
 
 import { UserCircle } from "lucide-react";
-import { SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "../ui/sidebar";
+import {
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from "../ui/sidebar";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 
@@ -15,7 +21,7 @@ export default function MainNav() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={pathname === `/${slug}`}>
-              <Link href={''}>
+              <Link href={`/${slug}`}>
                 <UserCircle />
                 <span>For you</span>
               </Link>
@@ -24,5 +30,5 @@ export default function MainNav() {
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  )
+  );
 }

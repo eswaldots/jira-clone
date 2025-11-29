@@ -42,7 +42,7 @@ export default async function Home() {
       <header className="flex flex-col items-center gap-3">
         <h1
           className={cn(
-            "text-primary leading-tighter max-w-2xl text-4xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter"
+            "leading-tighter max-w-2xl text-4xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter"
           )}
         >
           Organize your life</h1>

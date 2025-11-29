@@ -6,41 +6,56 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ReactNode } from "react";
 
-export default async function Layout({ children, params }: { children: ReactNode, params: Promise<{ slug: string }> }) {
+export default async function Layout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ slug: string }>;
+}) {
   const { data: session } = await authClient.getSession({
     fetchOptions: {
       headers: await headers(),
-    }
+    },
   });
 
-
   if (!session) {
-    redirect("/")
+    redirect("/");
   }
 
   const organizations = await authClient.organization.list({
     fetchOptions: {
       headers: await headers(),
-    }
-  })
+    },
+  });
 
   const { slug } = await params;
 
-  if (slug && organizations.data && !organizations?.data.find((org) => org.slug === slug)) {
-    console.log("setting")
+  if (
+    slug &&
+    organizations.data &&
+    !organizations?.data.find((org) => org.slug === slug)
+  ) {
+    console.log("setting");
     await authClient.organization.setActive({
-      organizationSlug: organizations?.data[0].slug, fetchOptions: {
-        headers: await headers()
-      }
+      organizationSlug: organizations?.data[0].slug,
+      fetchOptions: {
+        headers: await headers(),
+      },
     });
 
-    redirect(`${organizations?.data[0]?.slug ? `/${organizations?.data[0].slug}` : "/"}`)
+    redirect(
+      `${
+        organizations?.data[0]?.slug ? `/${organizations?.data[0].slug}` : "/"
+      }`
+    );
   }
 
   const { error, data } = await authClient.organization.setActive({
-    organizationSlug: slug, fetchOptions: {
-      headers: await headers()
-    }
+    organizationSlug: slug,
+    fetchOptions: {
+      headers: await headers(),
+    },
   });
 
   return (
@@ -60,17 +75,12 @@ export default async function Layout({ children, params }: { children: ReactNode
           <SidebarInset>
             <div className="flex flex-1 flex-col bg-sidebar">
               <div className="@container/main flex flex-1 flex-col gap-2">
-                <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-                  <div className="px-4 lg:px-6">
-                    {children}
-                  </div>
-                </div>
+                {children}
               </div>
             </div>
           </SidebarInset>
         </div>
       </SidebarProvider>
     </div>
-  )
+  );
 }
-
