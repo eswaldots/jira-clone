@@ -5,7 +5,24 @@ import { authComponent } from "./auth";
 import { issueSchema } from "./schema";
 
 export const create = mutation({
-  args: issueSchema,
+  args: {
+    name: v.string(),
+    description: v.optional(v.string()),
+    priority: v.union(
+      v.literal("urgent"),
+      v.literal("high"),
+      v.literal("medium"),
+      v.literal("low")
+    ),
+    startDate: v.optional(v.number()),
+    targetDate: v.optional(v.number()),
+    state: v.optional(v.id("state")),
+    attachments: v.array(v.string()),
+    sequenceId: v.optional(v.string()),
+    organizationId: v.string(),
+    projectId: v.id("project"),
+    parentId: v.optional(v.id("issue")),
+  },
   handler: async (ctx, args) => {
     const user = await authComponent.getAuthUser(ctx);
 
@@ -26,15 +43,21 @@ export const create = mutation({
     }
     const now = Date.now();
 
-    await ctx.db.insert("issue", { ...args, createdAt: now, updatedAt: now });
-  }
-})
+    await ctx.db.insert("issue", {
+      ...args,
+      createdAt: now,
+      updatedAt: now,
+      createdBy: user?._id,
+      updatedBy: user?._id,
+    });
+  },
+});
 
 export const list = query({
   args: {
-    search: v.optional(v.string())
+    search: v.optional(v.string()),
   },
   handler: async (ctx) => {
-    return await ctx.db.query("project").collect();
-  }
-})
+    return await ctx.db.query("issue").collect();
+  },
+});

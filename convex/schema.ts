@@ -4,7 +4,12 @@ import { v } from "convex/values";
 export const issueSchema = {
   name: v.string(),
   description: v.optional(v.string()),
-  priority: v.union(v.literal("urgent"), v.literal("high"), v.literal("medium"), v.literal("low")),
+  priority: v.union(
+    v.literal("urgent"),
+    v.literal("high"),
+    v.literal("medium"),
+    v.literal("low")
+  ),
   startDate: v.optional(v.number()),
   targetDate: v.optional(v.number()),
   state: v.optional(v.id("state")),
@@ -17,7 +22,7 @@ export const issueSchema = {
   updatedBy: v.string(),
   createdAt: v.number(),
   updatedAt: v.number(),
-}
+};
 
 export const issueAssignementSchema = v.object({
   issueId: v.id("issue"),
@@ -27,19 +32,19 @@ export const issueAssignementSchema = v.object({
   createdBy: v.string(),
   createdAt: v.number(),
   updatedAt: v.number(),
-})
+});
 
 export const stateSchema = v.object({
-  name: v.string(),
-  description: v.optional(v.string()),    // Opcional
-  color: v.string(),                      // Ej: "#FFAA11"
-  slug: v.optional(v.string()),           // Opcional
-  projectId: v.id("project"),
-  organizationId: v.string(),
   createdBy: v.string(),
-  updatedBy: v.optional(v.string()),   // Opcional
+  updatedBy: v.optional(v.string()), // Opcional
   createdAt: v.optional(v.number()),
   updatedAt: v.optional(v.number()),
+  name: v.string(),
+  description: v.optional(v.string()), // Opcional
+  color: v.string(), // Ej: "#FFAA11"
+  slug: v.optional(v.string()), // Opcional
+  projectId: v.id("project"),
+  organizationId: v.string(),
 });
 
 // The schema is entirely optional.
@@ -56,5 +61,5 @@ export default defineSchema({
     updatedAt: v.number(),
   }).index("userId", ["userId"]),
   issue: defineTable(issueSchema),
-  state: defineTable(stateSchema)
+  state: defineTable(stateSchema),
 });

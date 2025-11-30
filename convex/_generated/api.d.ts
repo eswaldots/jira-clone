@@ -12,6 +12,7 @@ import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as issue from "../issue.js";
 import type * as project from "../project.js";
+import type * as state from "../state.js";
 
 import type {
   ApiFromModules,
@@ -24,6 +25,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   issue: typeof issue;
   project: typeof project;
+  state: typeof state;
 }>;
 
 /**
