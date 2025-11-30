@@ -80,7 +80,7 @@ export default defineSchema({
     invitationId: v.id("projectInvitation"),
     userId: v.string(),
     aceptedAt: v.number(),
-  }),
+  }).index("by_invitation_id", ["invitationId"]),
   issue: defineTable(issueSchema),
   state: defineTable(stateSchema),
 });

@@ -2,11 +2,11 @@ import { createClient, type GenericCtx } from "@convex-dev/better-auth";
 import authSchema from "./betterAuth/schema";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { components, internal } from "./_generated/api";
-import { DataModel } from "./_generated/dataModel";
+import { DataModel, Id } from "./_generated/dataModel";
 import { requireRunMutationCtx } from "@convex-dev/better-auth/utils";
 import { query } from "./_generated/server";
-import { betterAuth } from "better-auth";
-import { organization } from "better-auth/plugins";
+import { APIError, betterAuth } from "better-auth";
+import { createAuthMiddleware, organization } from "better-auth/plugins";
 import { admin } from "better-auth/plugins";
 import { apiKey } from "better-auth/plugins";
 import { multiSession } from "better-auth/plugins";
@@ -35,9 +35,29 @@ export const createAuth = (
     logger: {
       disabled: optionsOnly,
     },
+    hooks: {
+        after: createAuthMiddleware(async (authCtx) => {
+              if (authCtx.path !== "/sign-up/email") {
+                  return;
+              }
+
+              if (authCtx.path === "/sign-up/email" && authCtx.body.invitationId && authCtx?.context?.newSession?.user.id) {
+                  await requireRunMutationCtx(ctx).runMutation(internal.projectInvitation.accept, { invitationId: authCtx.body.invitationId as Id<"projectInvitation">, userId: authCtx.context.newSession.user.id })
+
+                  return;
+              }
+          }),
+    },
     user: {
       deleteUser: {
         enabled: true
+      },
+      additionalFields: {
+          invitationId: {
+                       type: "string",
+                       required: false,
+                       input: true,
+                     }
       }
     },
     baseURL: siteUrl,

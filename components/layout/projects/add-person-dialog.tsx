@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -17,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { InputGroup, InputGroupInput, InputGroupAddon } from "@/components/ui/input-group";
 import { ItemDescription, ItemTitle } from "@/components/ui/item";
 import {
   Select,
@@ -31,7 +33,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { authClient } from "@/lib/auth-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
-import { MoreHorizontal, Users } from "lucide-react";
+import { Copy, MoreHorizontal, Users } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -47,7 +49,7 @@ export function AddPersonDialog() {
   const [role, setRole] = useState<"member" | "admin" | "owner" | "viewer">("member");
   const [openForm, setOpenForm] = useState(false);
   const [openLink, setOpenLink] = useState(false);
-  const [linkId, setLinkId] = useState(false);
+  const [linkId, setLinkId] = useState("");
 
   const { data } = authClient.useActiveOrganization();
   const { projectId } = useParams();
@@ -66,12 +68,22 @@ export function AddPersonDialog() {
     try {
       const id = await create({ organizationId: data?.id ?? "", projectId: projectId as Id<"project">, maxUses: Number(values.maxUses), role, expiresAt: Number(values.expiresIn) })
 
-      setLinkId(id);
-      setOpenForm(false);
-      setOpenLink(true);
-    } catch {
+      if (typeof id === "string") {
+          setLinkId(id);
+          setOpenForm(false);
+          setOpenLink(true);
+      }
+    } catch (e) {
+        if (String(e).includes("permission")
+        ) {
+toast.error("You not have permission to add people to the project")
+
+            return;
+        }
+
       toast.error("There was an error creating invitation link");
     }
+
   }
 
   return (
@@ -195,17 +207,37 @@ export function AddPersonDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Dialog open={openLink} setOpen={setOpenLink}>
+      <Dialog open={openLink} onOpenChange={setOpenLink}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              Invitation link created
-            </DialogTitle>
-
+            <DialogTitle>Invitation link created</DialogTitle>
             <DialogDescription>
-              Invitation link created
-            </DialogDescription>
+              Please copy your invitation link.
+              For security reasons <strong>we cannot show it again.</strong></DialogDescription>
           </DialogHeader>
+
+          <div className="my-4">
+            <Field>
+              <InputGroup>
+                  <InputGroupInput value={`${process.env.NEXT_PUBLIC_SITE_URL}/invitation/${linkId}`} disabled />
+                <InputGroupAddon align="inline-end">
+                  <Button variant="ghost" size="icon-sm" onClick={() => {
+                    navigator?.clipboard?.writeText(`${process.env.NEXT_PUBLIC_SITE_URL}/invitation/${linkId}`)
+
+                    toast.success("Invitation link copied successfully")
+                  }}>
+                    <Copy />
+                  </Button>
+                </InputGroupAddon>
+              </InputGroup>
+            </Field>
+          </div>
+
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button>Done</Button>
+            </DialogClose>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>

@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react"
+import { inferAdditionalFields } from "better-auth/client/plugins";
 import { adminClient, apiKeyClient, multiSessionClient, organizationClient } from "better-auth/client/plugins";
 import { convexClient } from "@convex-dev/better-auth/client/plugins";
 
@@ -9,6 +10,13 @@ export const authClient = createAuthClient({
     multiSessionClient(),
     organizationClient(),
     convexClient(),
+        inferAdditionalFields({
+              user: {
+                invitationId: {
+                  type: "string"
+                }
+              }
+          })
   ],
   baseURL: process.env.SITE_URL!
 })

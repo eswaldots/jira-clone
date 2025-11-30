@@ -23,6 +23,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const signUpSchema = z.object({
   name: z
@@ -38,6 +39,8 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+    const router = useRouter();
+
   const form = useForm<SignUpData>({
     resolver: zodResolver(signUpSchema),
   });
@@ -45,6 +48,7 @@ export function SignupForm({
   const onSubmit = async (data: SignUpData) => {
     const { error } = await authClient.signUp.email({
       ...data,
+      invitationId: "",
       callbackURL: "/",
     })
 
@@ -54,6 +58,8 @@ export function SignupForm({
     else if (error) {
       toast.error("Something went wrong")
     }
+
+    router.push("/")
   }
 
   return (

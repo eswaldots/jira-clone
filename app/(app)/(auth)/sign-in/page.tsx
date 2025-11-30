@@ -2,7 +2,6 @@ import { SignInForm } from "@/components/auth/signin-form"
 import { GalleryVerticalEnd } from "lucide-react"
 import Link from "next/link"
 
-
 export default function SignInPage() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
