@@ -53,7 +53,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <main className="grid place-content-center h-screen bg-background">
+    <main className="grid place-content-center h-screen bg-muted">
       <Card className="w-sm">
         <CardHeader>
           <CardTitle

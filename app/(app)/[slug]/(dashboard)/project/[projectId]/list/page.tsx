@@ -1,7 +1,9 @@
 "use client";
 
 import IssueForm from "@/components/layout/projects/issue/issue-form";
+import { columns } from "@/components/layout/projects/list/columns";
 import { Button } from "@/components/ui/button";
+import { DataTable } from "@/components/ui/data-table";
 import {
   Dialog,
   DialogContent,
@@ -31,7 +33,7 @@ export default function Page() {
       <Input className="w-64 h-8" placeholder="Search list" />
 
       <div className="my-4">
-        {issues?.length === 0 && (
+        {issues && issues?.length === 0 ? (
           <Item variant="outline">
             <Empty>
               <EmptyHeader>
@@ -60,6 +62,10 @@ export default function Page() {
               </EmptyContent>
             </Empty>
           </Item>
+        ) : issues ? (
+          <DataTable columns={columns} data={issues} />
+        ) : (
+          <h1>Loading</h1>
         )}
       </div>
     </div>

@@ -13,7 +13,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* <SidebarHeader> */}
       {/*   <TeamSwitcher /> */}
       {/* </SidebarHeader> */}
-      <SidebarContent>
+      <SidebarContent className="bg-background">
         {/* <ProjectsNav projects={data} /> */}
         <MainNav />
       </SidebarContent>

@@ -45,8 +45,7 @@ export default async function Layout({
     });
 
     redirect(
-      `${
-        organizations?.data[0]?.slug ? `/${organizations?.data[0].slug}` : "/"
+      `${organizations?.data[0]?.slug ? `/${organizations?.data[0].slug}` : "/"
       }`
     );
   }
@@ -73,7 +72,7 @@ export default async function Layout({
         <div className="flex flex-1">
           <AppSidebar />
           <SidebarInset>
-            <div className="flex flex-1 flex-col bg-sidebar">
+            <div className="flex flex-1 flex-col bg-background">
               <div className="@container/main flex flex-1 flex-col gap-2">
                 {children}
               </div>

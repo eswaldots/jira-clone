@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
 import { authClient } from "@/lib/auth-client";
+import { motion } from "motion/react";
 import { useQuery } from "convex/react";
 import { ShieldAlertIcon } from "lucide-react";
 import Link from "next/link";
@@ -61,18 +62,24 @@ function Project(project: Doc<"project">) {
     >
       <Item
         className="flex flex-col items-start w-full max-w-72 hover:bg-secondary"
-        variant="outline"
+        variant="muted"
       >
         <ItemMedia variant="icon">
-          <ShieldAlertIcon />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <ShieldAlertIcon />
+          </motion.div>
         </ItemMedia>
         <ItemHeader className="flex flex-col items-start gap-0">
           <ItemTitle className="text-base tracking-tight font-medium">
-            {project.name}
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              {project.name}
+            </motion.div>
           </ItemTitle>
-          <ItemDescription className="text-sm tracking-tight">
-            Created at {new Date(project.createdAt).toLocaleString()}
-          </ItemDescription>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <ItemDescription className="text-sm tracking-tight">
+              Created at {new Date(project.createdAt).toLocaleString()}
+            </ItemDescription>
+          </motion.div>
         </ItemHeader>
       </Item>
     </Link>
@@ -81,19 +88,16 @@ function Project(project: Doc<"project">) {
 
 function ProjectSkeleton() {
   return (
-    <Item
-      className="flex flex-col items-start w-full max-w-72"
-      variant="outline"
-    >
+    <Item className="flex flex-col items-start w-full max-w-72" variant="muted">
       <ItemMedia variant="icon">
         <Skeleton className="size-5" />
       </ItemMedia>
       <ItemHeader className="flex flex-col items-start gap-1">
         <ItemTitle className="text-base tracking-tight font-medium">
-          <Skeleton className="h-5 w-36" />
+          <Skeleton className="h-4 w-36" />
         </ItemTitle>
         <div className="text-sm tracking-tight flex items-center gap-1 text-muted-foreground">
-          <p>Created at</p> <Skeleton className="h-4 w-36" />
+          <p>Created at</p> <Skeleton className="h-3 w-24" />
         </div>
       </ItemHeader>
     </Item>

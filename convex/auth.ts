@@ -3,13 +3,14 @@ import authSchema from "./betterAuth/schema";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { components, internal } from "./_generated/api";
 import { DataModel } from "./_generated/dataModel";
-import { requireMutationCtx, requireRunMutationCtx } from "@convex-dev/better-auth/utils";
-import { internalMutation, query } from "./_generated/server";
+import { requireRunMutationCtx } from "@convex-dev/better-auth/utils";
+import { query } from "./_generated/server";
 import { betterAuth } from "better-auth";
 import { organization } from "better-auth/plugins";
 import { admin } from "better-auth/plugins";
 import { apiKey } from "better-auth/plugins";
 import { multiSession } from "better-auth/plugins";
+import { ac, member, owner, admin as adminRole } from "./permissions";
 
 const siteUrl = process.env.SITE_URL!;
 
@@ -34,6 +35,11 @@ export const createAuth = (
     logger: {
       disabled: optionsOnly,
     },
+    user: {
+      deleteUser: {
+        enabled: true
+      }
+    },
     baseURL: siteUrl,
     database: authComponent.adapter(ctx),
     // Configure simple, non-verified email/password to get started
@@ -49,6 +55,12 @@ export const createAuth = (
           afterCreateOrganization: async (options) => {
             await requireRunMutationCtx(ctx).runMutation(internal.project.createFirst, { name: "My first project", userId: options.user.id, organizationId: options.organization.id })
           },
+        },
+        ac,
+        roles: {
+          owner,
+          admin: adminRole,
+          member,
         }
       }),
       admin(),

@@ -60,6 +60,27 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("userId", ["userId"]),
+  projectMember: defineTable({
+    projectId: v.id("project"),
+    userId: v.string(),
+    organizationId: v.string(),
+    role: v.union(v.literal("admin"), v.literal("owner"), v.literal("viewer"), v.literal("member")),
+    createdAt: v.number(),
+  }).index("byProjectAndUser", ["projectId", "userId"]),
+  projectInvitation: defineTable({
+    projectId: v.id("project"),
+    organizationId: v.string(),
+    maxUses: v.optional(v.number()),
+    createdBy: v.string(),
+    expiresAt: v.number(),
+    role: v.string(),
+    createdAt: v.number(),
+  }),
+  projectInvitationUses: defineTable({
+    invitationId: v.id("projectInvitation"),
+    userId: v.string(),
+    aceptedAt: v.number(),
+  }),
   issue: defineTable(issueSchema),
   state: defineTable(stateSchema),
 });

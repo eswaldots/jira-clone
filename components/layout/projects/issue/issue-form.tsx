@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import {
@@ -406,12 +408,12 @@ export default function IssueForm() {
         )}
       </Field>
 
-      <div className="flex gap-4 pt-4">
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Creating..." : "Create Issue"}
-        </Button>
+      <div className="flex gap-4 pt-4 justify-end">
         <Button type="button" variant="outline" onClick={() => router.back()}>
           Cancel
+        </Button>
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Creating..." : "Create Issue"}
         </Button>
       </div>
     </form>

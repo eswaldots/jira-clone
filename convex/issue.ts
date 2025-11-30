@@ -1,8 +1,7 @@
 import { v } from "convex/values";
-import { components } from "./_generated/api";
+import { components, internal } from "./_generated/api";
 import { mutation, query } from "./_generated/server";
 import { authComponent } from "./auth";
-import { issueSchema } from "./schema";
 
 export const create = mutation({
   args: {
@@ -27,6 +26,12 @@ export const create = mutation({
     const user = await authComponent.getAuthUser(ctx);
 
     if (!user) {
+      return [];
+    }
+
+    const hasPermission = await ctx.runQuery(internal.projectPermissions.hasPermission, { userId: user._id, projectId: args.projectId, permissions: { issue: ["create"] } })
+
+    if (!hasPermission) {
       return [];
     }
 
@@ -58,6 +63,20 @@ export const list = query({
     search: v.optional(v.string()),
   },
   handler: async (ctx) => {
-    return await ctx.db.query("issue").collect();
+    const issue = await ctx.db.query("issue").collect();
+
+    const issues = await Promise.all(
+      issue.map(async (issue) => {
+        return {
+          ...issue,
+          state: issue.state ? await ctx.db.get(issue.state) : undefined,
+          createdBy: issue.createdBy
+            ? await authComponent.getAnyUserById(ctx, issue.createdBy)
+            : undefined,
+        };
+      })
+    );
+
+    return issues;
   },
 });

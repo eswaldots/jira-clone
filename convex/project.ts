@@ -43,7 +43,9 @@ export const createFirst = internalMutation({
   handler: async (ctx, args) => {
     const now = Date.now();
 
-    await ctx.db.insert("project", { ...args, createdAt: now, updatedAt: now });
+    const projectId = await ctx.db.insert("project", { ...args, createdAt: now, updatedAt: now });
+
+    await ctx.db.insert("projectMember", { createdAt: now, role: "owner", projectId, organizationId: args.organizationId, userId: args.userId });
   },
 });
 
