@@ -77,6 +77,7 @@ export declare const components: {
                   email: string;
                   emailVerified: boolean;
                   image?: null | string;
+                  invitationId?: null | string;
                   name: string;
                   role?: null | string;
                   updatedAt: number;
@@ -214,6 +215,7 @@ export declare const components: {
                     | "banned"
                     | "banReason"
                     | "banExpires"
+                    | "invitationId"
                     | "_id";
                   operator?:
                     | "lt"
@@ -545,6 +547,7 @@ export declare const components: {
                     | "banned"
                     | "banReason"
                     | "banExpires"
+                    | "invitationId"
                     | "_id";
                   operator?:
                     | "lt"
@@ -954,6 +957,7 @@ export declare const components: {
                   email?: string;
                   emailVerified?: boolean;
                   image?: null | string;
+                  invitationId?: null | string;
                   name?: string;
                   role?: null | string;
                   updatedAt?: number;
@@ -973,6 +977,7 @@ export declare const components: {
                     | "banned"
                     | "banReason"
                     | "banExpires"
+                    | "invitationId"
                     | "_id";
                   operator?:
                     | "lt"
@@ -1378,6 +1383,7 @@ export declare const components: {
                   email?: string;
                   emailVerified?: boolean;
                   image?: null | string;
+                  invitationId?: null | string;
                   name?: string;
                   role?: null | string;
                   updatedAt?: number;
@@ -1397,6 +1403,7 @@ export declare const components: {
                     | "banned"
                     | "banReason"
                     | "banExpires"
+                    | "invitationId"
                     | "_id";
                   operator?:
                     | "lt"

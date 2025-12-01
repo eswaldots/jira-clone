@@ -2,11 +2,8 @@
 
 import {
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   List,
-  Projector,
-  Space,
   UserCircle,
 } from "lucide-react";
 import {
@@ -27,7 +24,7 @@ import {
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { authClient } from "@/lib/auth-client";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
 export default function MainNav() {
   const { data } = authClient.useActiveOrganization();
@@ -38,9 +35,11 @@ export default function MainNav() {
   const { slug, projectId } = useParams();
   const [isOpen, setIsOpen] = useState(false);
 
+  const set = useEffectEvent((option: boolean) => setIsOpen(option))
+
   useEffect(() => {
     if (projectId) {
-      setIsOpen(true);
+      set(true);
     }
   }, [projectId]);
 
